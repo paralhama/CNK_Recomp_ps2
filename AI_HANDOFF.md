@@ -22,8 +22,8 @@ This file is the practical starting point for another developer or AI agent taki
 - No graphics/input/audio implementation.
 
 ## Where to work
-- **Do development/testing in:** `D:\CNK_Recomp_ps2\developing_and_test_recomp\`
-- **Commit only safe project-owned files in:** `D:\CNK_Recomp_ps2\repository\`
+- **Do development/testing in:** the local `developing_and_test_recomp/` workspace (outside this Git repo).
+- **Commit only safe project-owned files in:** this `repository/` (Git root).
 
 ## First files to read
 1. `PS2_PROJECT_STATE.md`
@@ -35,19 +35,19 @@ This file is the practical starting point for another developer or AI agent taki
 7. `external/ps2-recomp-Agent-SKILL/SKILL.md` (local clone)
 
 ## Tools / dependencies (local, detected)
-- Git + GitHub CLI authenticated
-- Python (`py`)
-- Ghidra: `C:\Users\lucas\Tools\ghidra_12.1.4_PUBLIC` (EmotionEngine extension present)
+- Git + GitHub CLI (authenticated)
+- Python
+- Ghidra (+ EmotionEngine Reloaded extension)
 - JDK 21
-- PCSX2: `D:\PCSX2`
-- PCSX2-MCP server: `C:\Users\lucas\Tools\PCSX2-MCP\PCSX2-MCP-v1.0.0-win64\pcsx2-mcp-server\dist\index.js`
-- REA MCP configured in OpenCode
+- PCSX2
+- PCSX2-MCP server
+- REA MCP (configured in OpenCode)
 
 ## Immediate next task
 Generate the initial PS2Recomp analyzer config (TOML) for `SLUS_206.49` in the dev workspace, then run the first recompilation pass to local output. Record findings and update docs.
 
 ## Before making changes
-- Verify ISO still exists locally (do not touch it).
+- Verify the ISO exists locally (do not touch it).
 - Confirm you are in the correct folder (repo vs dev workspace).
 - Never copy extracted assets/ELF/generated C++ into `repository/`.
 - Run/record tests for any change you mark as working.

@@ -1,11 +1,11 @@
-﻿# Conteúdo de jogo (NUNCA commitar)
+﻿# Game content (NEVER commit)
 PUT_YOUR_ISO_HERE/*.iso
 PUT_YOUR_ISO_HERE/*.ISO
 PUT_YOUR_ISO_HERE/*.bin
 PUT_YOUR_ISO_HERE/*.cue
 PUT_YOUR_ISO_HERE/*.chd
 
-# Extrações e dados proprietários
+# Extracted / proprietary data
 extracted/
 assets_extracted/
 elf_extracted/
@@ -14,12 +14,12 @@ elf_extracted/
 *.irx
 *.IRX
 
-# Código gerado específico do jogo (proprietário/derivado)
+# Game-specific generated code (proprietary/derived)
 generated/
 recompiled/
 ps2recomp_out/
 
-# Builds e temporários
+# Builds and temp files
 build/
 build_*/
 out/
@@ -44,15 +44,17 @@ Makefile
 *.zip
 *.7z
 
-# Configuração local (caminhos pessoais)
+# Local config (personal paths)
 config/local.toml
 config/local.json
 *.local.toml
 *.local.json
 
-# Sistema
+# OS junk
 Thumbs.db
 .DS_Store
+
+# Local dependencies (cloned separately)
 external/PS2Recomp/
 external/ps2-recomp-Agent-SKILL/
 
