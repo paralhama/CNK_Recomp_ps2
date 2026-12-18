@@ -1,60 +1,79 @@
 ﻿# CNK_Recomp_ps2
 
-Projeto open-source para criar um **port nativo de PC** (Windows, em primeiro estágio) de *Crash Nitro Kart* (PS2), usando recompilação estática com o PS2Recomp.
+Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompilation workflow (PS2Recomp).
 
-> **Importante (aviso legal):** este repositório **não** distribui o jogo.  
-> Ele não contém ISO, ELF, arquivos extraídos, assets, texturas, sons, vídeos ou qualquer conteúdo proprietário do Crash Nitro Kart.
+> **Legal notice:** this repository does **not** distribute the game.
+> It contains no ISO, ELF, extracted assets, textures, audio, videos, or any proprietary Crash Nitro Kart content.
+> You must use your own legally obtained copy of the game.
 
-## O que este projeto é (em linguagem simples)
+## Recompilation progress
 
-O PS2 original roda o jogo em um processador diferente do PC (MIPS R5900).  
-Em vez de “simular o PS2 inteiro” o tempo todo, a recompilação estática tenta **traduzir** o código do jogo para C++ que pode ser compilado para PC, e então rodar esse código junto com um runtime (uma camada que implementa as funções que o jogo esperava encontrar no PS2).
+**Overall progress: 5%** (project setup / initial analysis)
 
-Este projeto está sendo construído de forma limpa (“clean-room”): o código aqui é infraestrutura própria/original do projeto, e os dados do jogo são gerados **localmente** por cada usuário a partir do seu próprio dump.
+| Stage | Status | Notes |
+|---|---:|---|
+| Workspace & repository setup | 100% | Dev/repo separation, GitHub repo, safe .gitignore |
+| Tooling/dependencies located | 80% | PS2Recomp/skill cloned locally; Ghidra/PCSX2/REA detected |
+| Game identification (ISO/ELF) | 100% | `SYSTEM.CNF` -> `SLUS_206.49` (NTSC-US), entrypoint identified locally |
+| Analyzer config (TOML) | 0% | Not started |
+| First recompilation pass | 0% | Not started |
+| Runtime boots | 0% | Not started |
+| Graphics (GS) | 0% | Not started |
+| Input / Audio / Saves | 0% | Not started |
+| Playable | 0% | Not started |
 
-## O que você precisa (usuário final)
+*This percentage is a high-level estimate and will be updated as validated milestones are reached.*
 
-- Ter comprado legalmente o jogo original *Crash Nitro Kart* (PS2).
-- Fazer seu próprio dump da sua mídia original (ISO). **Não use ISO baixada da internet.**
-- Colocar a ISO em: `PUT_YOUR_ISO_HERE/`
-- Ter as ferramentas necessárias instaladas (o setup vai ser documentado conforme o projeto amadurece).
+## What this project is (simple explanation)
 
-## Estrutura do repositório
+The PS2 uses a different CPU (MIPS R5900) than a PC.  
+Instead of emulating the whole PS2 all the time, static recompilation translates the game's code into C++ that can be compiled for PC. That translated code then runs together with a "runtime" (a layer that provides the functions/services the game expected on PS2).
 
-- `src/` — código-fonte próprio do port/runtime.
-- `docs/` — documentação do projeto.
-- `config/` — configurações (ex.: `local.example.toml`).
-- `scripts/` — scripts de automação.
-- `tests/` — testes.
-- `external/` — dependências clonadas localmente (não versionadas aqui): PS2Recomp e skill do agente.
-- `PUT_YOUR_ISO_HERE/` — pasta onde **você** coloca sua ISO (a ISO é ignorada pelo Git).
+This project is built as a clean-room reimplementation of the infrastructure: original project code lives here, and game-specific data is generated locally by each user from their own dump.
 
-## Ambiente do desenvolvedor (deste workspace)
+## What you need
 
-Este projeto foi organizado em dois diretórios separados:
+- A legally purchased original copy of *Crash Nitro Kart* (PS2).
+- Your own dump of your original disc (ISO). **Do not use downloaded ISOs.**
+- A PC with the required tools (documented as the pipeline matures).
 
-- `D:\CNK_Recomp_ps2\repository` → **este repositório** (somente código seguro para publicar).
-- `D:\CNK_Recomp_ps2\developing_and_test_recomp` → ambiente de desenvolvimento/testes (pode conter ISO, extrações, código gerado e builds locais). **Nada disso deve ser copiado para o repositório.**
+## Repository structure
 
-A ISO de desenvolvimento atual fica em:
-`D:\CNK_Recomp_ps2\developing_and_test_recomp\PUT_YOUR_ISO_HERE\Crash_Nitro_Kart.iso`
+- `src/` — project-owned source code (runtime/patches/integration).
+- `docs/` — project documentation.
+- `config/` — configuration templates (`local.example.toml`).
+- `scripts/` — automation scripts.
+- `tests/` — tests.
+- `external/` — local dependencies cloned by the developer/user (not versioned in this repo).
+- `PUT_YOUR_ISO_HERE/` — place your own ISO here (ignored by Git).
+- `PS2_PROJECT_STATE.md` — main project state / source of truth.
+- `DEVELOPMENT_LOG.md` — chronological development milestones.
+- `TECHNICAL_DECISIONS.md` — important technical/architecture decisions.
+- `AI_HANDOFF.md` — handoff guide for another developer or AI agent.
 
-Esse caminho é apenas do ambiente do desenvolvedor. Usuários que clonarem o GitHub devem usar a pasta `PUT_YOUR_ISO_HERE/` dentro do próprio repositório (ou configurar `config/local.toml`).
+## Quick setup (for users cloning this repo)
 
-## Como configurar (inicial)
-
-1. Clone este repositório.
-2. Copie `config/local.example.toml` para `config/local.toml` e ajuste o caminho da ISO, se necessário.
-3. Coloque sua ISO em `PUT_YOUR_ISO_HERE/` (nome sugerido: `Crash_Nitro_Kart.iso`).
-4. Clone as dependências (quando necessário):
+1. Clone this repository.
+2. Copy `config/local.example.toml` to `config/local.toml` and set your local ISO path if needed.
+3. Put your legally dumped ISO in `PUT_YOUR_ISO_HERE/` (suggested name: `Crash_Nitro_Kart.iso`).
+4. Clone local dependencies when needed:
    - `git clone https://github.com/ran-j/PS2Recomp.git external/PS2Recomp`
    - `git clone https://github.com/hkmodd/ps2-recomp-Agent-SKILL.git external/ps2-recomp-Agent-SKILL`
 
+## Developer workspace layout (local)
+
+This project uses two separate local folders:
+
+- `repository/` (this repo): only safe, publishable project-owned files.
+- `developing_and_test_recomp/`: local workspace for ISO, extracted files, generated code, builds, and experiments. **Nothing proprietary from there is copied into the repo.**
+
+The development ISO path is configured locally and is not required for other users.
+
 ## Status
 
-Projeto em fase inicial (configuração de workspace, ferramentas e pipeline). Veja `docs/PS2_PROJECT_STATE.md`.
+Early setup phase. The next technical step is to generate an analyzer/TOML config for the game ELF in the local development workspace.
 
-## Licença
+## License
 
-O código original deste repositório será licenciado sob a licença definida no arquivo `LICENSE` (a definir/confirmar).  
-As dependências em `external/` possuem suas próprias licenças.
+Project-owned code in this repository is licensed under the MIT License (see `LICENSE`).  
+Dependencies cloned into `external/` keep their own upstream licenses.
