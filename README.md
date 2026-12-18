@@ -35,8 +35,8 @@ This project is built as a clean-room reimplementation of the infrastructure: or
 
 ## What you need
 
-- A legally purchased original copy of *Crash Nitro Kart* (PS2).
-- Your own dump of your original disc (ISO). **Do not use downloaded ISOs.**
+- A legally purchased original copy of *Crash Nitro Kart* (PS2), **NTSC-US (`SLUS_206.49`)** (the version currently targeted/tested by this project).
+- Your own dump of your original disc as an ISO file. **Do not use downloaded ISOs.** The ISO filename can be anything (spaces are allowed, but a simple name is recommended), as long as it is a dump of the correct game/disc: *Crash Nitro Kart* (PS2, `SLUS_206.49` / NTSC-US).
 - A PC with the required tools (documented as the pipeline matures).
 
 ## Repository structure
@@ -56,9 +56,10 @@ This project is built as a clean-room reimplementation of the infrastructure: or
 ## Quick setup (for users cloning this repo)
 
 1. Clone this repository.
-2. Copy `config/local.example.toml` to `config/local.toml` and set your local ISO path if needed.
-3. Put your legally dumped ISO in `PUT_YOUR_ISO_HERE/` (suggested name: `Crash_Nitro_Kart.iso`).
-4. Clone local dependencies when needed:
+2. Copy `config/local.example.toml` to `config/local.toml` and set your local ISO path/name.
+3. Put your legally dumped ISO in `PUT_YOUR_ISO_HERE/` (or any local path you prefer). The filename does **not** need to match anyone else's (example: `Crash_Nitro_Kart.iso` is fine, but any name works).
+4. Make sure the ISO is for the currently supported target: *Crash Nitro Kart* (PS2, **NTSC-US `SLUS_206.49`**). Other regions/versions may need different config/maps.
+5. Clone local dependencies when needed:
    - `git clone https://github.com/ran-j/PS2Recomp.git external/PS2Recomp`
    - `git clone https://github.com/hkmodd/ps2-recomp-Agent-SKILL.git external/ps2-recomp-Agent-SKILL`
 
