@@ -1,4 +1,4 @@
 ﻿# src
 
-Código-fonte próprio do projeto (runtime, patches, integração).
-Nada de código gerado do jogo deve ser colocado aqui.
+Project-owned source code (runtime, patches, integration).
+Do not place game-generated code here.

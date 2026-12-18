@@ -1,3 +1,3 @@
 ﻿# tests
 
-Testes do projeto (quando houver).
+Project tests (when available).
