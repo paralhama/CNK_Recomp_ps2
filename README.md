@@ -8,15 +8,15 @@ Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompi
 
 ## Recompilation progress
 
-**Overall progress: 5%** (project setup / initial analysis)
+**Overall progress: 15%** (initial analysis + first recompilation pass completed locally)
 
 | Stage | Status | Notes |
 |---|---:|---|
 | Workspace & repository setup | 100% | Dev/repo separation, GitHub repo, safe .gitignore |
-| Tooling/dependencies located | 80% | PS2Recomp/skill cloned locally; Ghidra/PCSX2/REA detected |
+| Tooling/dependencies located | 100% | PS2Recomp/skill cloned locally; Ghidra/PCSX2/REA detected; analyzer/recompiler built locally |
 | Game identification (ISO/ELF) | 100% | `SYSTEM.CNF` -> `SLUS_206.49` (NTSC-US), entrypoint identified locally |
-| Analyzer config (TOML) | 0% | Not started |
-| First recompilation pass | 0% | Not started |
+| Analyzer config (TOML) | 100% | Initial TOML generated locally in dev workspace (not committed) |
+| First recompilation pass | 100% (local) | Output generated locally; 25,519 unhandled instructions reported (needs investigation) |
 | Runtime boots | 0% | Not started |
 | Graphics (GS) | 0% | Not started |
 | Input / Audio / Saves | 0% | Not started |
@@ -71,9 +71,10 @@ The development ISO path is configured locally and is not required for other use
 
 ## Status
 
-Early setup phase. The next technical step is to generate an analyzer/TOML config for the game ELF in the local development workspace.
+First recompilation pass completed locally (output generated, but with many unhandled instructions to investigate). Next step: analyze unhandled-instruction causes and improve the config/pipeline.
 
 ## License
 
 Project-owned code in this repository is licensed under the MIT License (see `LICENSE`).  
 Dependencies cloned into `external/` keep their own upstream licenses.
+

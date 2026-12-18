@@ -44,3 +44,13 @@ Record important technical/architectural decisions so future work does not repea
 - **Why:** Matches request and makes the public repo consistent.
 - **Tradeoffs:** Local chat/reporting can still be in Portuguese per workspace instruction, but repo files remain English.
 - **Consequences:** Future doc updates must stay English.
+## 2026-12-18 — Local build of PS2Recomp tools (analyzer/recompiler)
+
+- **Problem/requirement:** Need `ps2_analyzer` and `ps2_recomp` to generate TOML and recompile the game ELF.
+- **Options considered:**
+  1. Use prebuilt binaries (not available/verified).
+  2. Build locally from cloned PS2Recomp source (selected).
+- **Decision:** Build PS2Recomp tools locally in `developing_and_test_recomp/build/ps2recomp` using CMake+Ninja+MSVC.
+- **Why:** Reproducible in the dev environment and uses the pinned cloned source.
+- **Tradeoffs:** First configure/build takes time due to dependency fetch/compile.
+- **Consequences:** Build outputs stay local; only project-owned docs/config may be committed.

@@ -69,3 +69,70 @@ To make the public GitHub repository fully English and to provide continuity for
 
 ### Integrated into official repository?
 Yes.
+## 2026-12-18 — Initial analyzer/TOML generation (local)
+
+### What was being developed
+First PS2Recomp analysis step for Crash Nitro Kart (`SLUS_206.49`).
+
+### What was changed/created
+- Built `ps2_analyzer` and `ps2_recomp` locally from the cloned PS2Recomp source (dev workspace build folder).
+- Ran `ps2_analyzer` on the locally extracted `SLUS_206.49` ELF.
+- Generated an initial TOML config in the local dev workspace (`developing_and_test_recomp/work/SLUS_206.49.toml`).
+
+### Why
+The TOML is the configuration/map used by the recompiler to know how to process the game's code.
+
+### Problems encountered
+- First analyzer build attempt failed because PS2Recomp dependencies were not fetched in that build configuration; rebuild with `PS2X_BUILD_RECOMP=ON` resolved it.
+- `cmake`/`ninja` were not on PATH; used the local tool paths.
+
+### How resolved
+- Reconfigured and rebuilt with the correct options and local tool paths.
+
+### Tests / verification performed
+- Analyzer completed successfully and wrote the TOML file.
+- TOML inspected (local): contains stubs/entry points/jump tables/patches sections; no game files committed.
+
+### Files/components affected
+- Local only: `developing_and_test_recomp/build/ps2recomp/*`, `developing_and_test_recomp/work/SLUS_206.49.toml`
+
+### Integrated into official repository?
+No game-derived artifacts. Only documentation/state updates should be committed.
+
+### Remaining tasks
+- Run first recompilation pass using the generated TOML.
+- Inspect generated C++ and runtime gaps.
+## 2026-12-18 — First recompilation pass (local, output generated with issues)
+
+### What was being developed
+First `ps2_recomp` run using the generated TOML.
+
+### What was changed/created
+- Ran `ps2_recomp` on `developing_and_test_recomp/work/SLUS_206.49.toml`.
+- Generated local C++ output in `developing_and_test_recomp/work/output/` (not committed).
+- Captured log in `developing_and_test_recomp/work/recomp_first_pass.log`.
+
+### Why
+To validate the pipeline end-to-end (ELF + TOML -> generated C++) and identify the next blockers.
+
+### Problems encountered
+- The recompiler reported many unhandled instructions (25,519) and warnings (5,144), though it still completed and produced output.
+- Some shell commands were moved to background by the environment; user requested terminal-visible commands going forward.
+
+### How resolved
+- Kept outputs/logs local for inspection.
+- Collected summary counts and top offending functions for follow-up analysis.
+
+### Tests / verification performed
+- `ps2_recomp` completed (exit code 0) and generated output files (including function/stub headers and generated .cpp files).
+- Report summary (local): 17,096 functions discovered; 17,131 processed; 16,945 recompiled; 186 stubs; 0 skipped; 0 decode failures; 25,519 unhandled instructions.
+
+### Files/components affected
+- Local only: `developing_and_test_recomp/work/output/*`, `developing_and_test_recomp/work/recomp_first_pass.log`
+
+### Integrated into official repository?
+No game-derived artifacts committed. Documentation/state updated in repo.
+
+### Remaining tasks
+- Investigate top functions causing unhandled instructions (possible bad boundaries/data-as-code/decoder gaps).
+- Refine config and rerun recompilation.

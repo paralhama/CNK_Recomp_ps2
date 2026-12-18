@@ -13,11 +13,12 @@ This file is the practical starting point for another developer or AI agent taki
 - Dev ISO exists locally and was verified readable (not committed).
 - ISO inspected locally: `SYSTEM.CNF` boots `cdrom0:\SLUS_206.49;1` (NTSC-US). Main ELF identified and entrypoint read locally.
 - PS2Recomp and ps2-recomp-agent-skill are cloned locally under `repository/external/` (ignored by Git).
-- Baseline docs/config/.gitignore committed.
+- `ps2_analyzer` and `ps2_recomp` were built locally (dev workspace).
+- Initial TOML generated locally for `SLUS_206.49` (not committed).
+- First `ps2_recomp` pass completed locally and produced C++ output (not committed). Reported many unhandled instructions.
 
 ## What is NOT done yet
-- No analyzer TOML generated.
-- No recompilation pass run.
+- No clean recompilation pass (unhandled instructions still high).
 - No runtime/build integration for this game.
 - No graphics/input/audio implementation.
 
@@ -44,7 +45,7 @@ This file is the practical starting point for another developer or AI agent taki
 - REA MCP (configured in OpenCode)
 
 ## Immediate next task
-Generate the initial PS2Recomp analyzer config (TOML) for `SLUS_206.49` in the dev workspace, then run the first recompilation pass to local output. Record findings and update docs.
+Investigate the first recompilation errors: identify why many "unhandled instructions" appeared (likely bad function boundaries/data interpreted as code, or decoder gaps), refine config/boundaries, and rerun recompilation.
 
 ## Before making changes
 - Verify the ISO exists locally (do not touch it).
