@@ -1,0 +1,60 @@
+﻿# Conteúdo de jogo (NUNCA commitar)
+PUT_YOUR_ISO_HERE/*.iso
+PUT_YOUR_ISO_HERE/*.ISO
+PUT_YOUR_ISO_HERE/*.bin
+PUT_YOUR_ISO_HERE/*.cue
+PUT_YOUR_ISO_HERE/*.chd
+
+# Extrações e dados proprietários
+extracted/
+assets_extracted/
+elf_extracted/
+*.elf
+*.ELF
+*.irx
+*.IRX
+
+# Código gerado específico do jogo (proprietário/derivado)
+generated/
+recompiled/
+ps2recomp_out/
+
+# Builds e temporários
+build/
+build_*/
+out/
+dist/
+.cache/
+.vs/
+.vscode/
+.idea/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.a
+*.so
+*.zip
+*.7z
+
+# Configuração local (caminhos pessoais)
+config/local.toml
+config/local.json
+*.local.toml
+*.local.json
+
+# Sistema
+Thumbs.db
+.DS_Store
+external/PS2Recomp/
+external/ps2-recomp-Agent-SKILL/
+
+# OpenCode local skill junctions/config
+.opencode/

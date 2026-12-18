@@ -1,0 +1,11 @@
+﻿# Localização da ISO (configuração local - NÃO commitar este arquivo)
+# Copie este arquivo para config/local.toml e ajuste o caminho.
+
+[iso]
+# Caminho absoluto ou relativo para a ISO do Crash Nitro Kart (PS2).
+# Exemplo Windows:
+# path = "D:/CNK_Recomp_ps2/developing_and_test_recomp/PUT_YOUR_ISO_HERE/Crash_Nitro_Kart.iso"
+path = "PUT_YOUR_ISO_HERE/Crash_Nitro_Kart.iso"
+
+# Nome esperado do arquivo (usado para validação)
+expected_name = "Crash_Nitro_Kart.iso"
