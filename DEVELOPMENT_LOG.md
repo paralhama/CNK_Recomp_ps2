@@ -174,3 +174,47 @@ No game-derived artifacts. Documentation updates only.
 ### Remaining tasks
 - Exclude/skip data-as-code regions and rerun recompilation.
 - Investigate remaining real unhandled instruction classes.
+
+## 2026-12-18 - Filtered recompilation passes (data-as-code skips) + run3 zero-unhandled result (local)
+
+### What was being developed
+Follow-up recompilation passes to eliminate unhandled-instruction errors caused primarily by data regions being interpreted as code.
+
+### What was changed/created
+- Used the Ghidra-exported TOML as base and created filtered TOML variants locally (run1/run2b/run3) by adding `skip` entries for data-as-code/boundary-overrun regions.
+- Ran filtered recompilation passes in background with timestamped TXT logs/status/summary files in the local dev workspace (`developing_and_test_recomp/work/results/`).
+- Confirmed run1 (7 skips) completed: 1,738 unhandled instructions, 13,998 warnings, exit 0 (2026-12-18 06:42:54 -03:00).
+- Confirmed run2b (104 skips, captured stdout) completed: 28 unhandled instructions, 13,804 warnings, exit 0 (2026-12-18 07:04:53 -03:00).
+- Analyzed remaining 28 unhandleds (all in 4 functions) and classified them as data-as-code/boundary-overrun candidates (local analysis TXT).
+- Confirmed run3 (108 skips) completed: **0 unhandled instructions**, 13,796 warnings, 0 decode failures, 58 stubs, 115,383 recompiled, 108 skipped, exit 0 (2026-12-18 07:35:50 -03:00).
+
+### Why
+The Ghidra-guided pass reduced unhandled instructions substantially, but top offenders were still mostly data/table/string regions. Filtering those regions allowed validation that the remaining unhandled count could be driven to zero before runtime integration work.
+
+### Problems encountered
+- One intermediate filtered run (run2) exited 0 but stdout was not captured by the wrapper, so its summary counts were not preserved; reran as run2b with full stdout capture.
+- One watcher attempt (PowerShell script) did not produce output as expected; replaced with a Python watcher that writes a DONE marker and shows a Windows popup on completion.
+
+### How resolved
+- Standardized local run capture: timestamped run log + status + summary + DONE marker + watcher log in `work/results/`.
+- Re-ran with full stdout capture (run2b) and continued with run3.
+
+### Tests / verification performed
+- Verified process completion and exit codes from local logs/status files.
+- Verified final summaries:
+  - Run1: 115,549 discovered/processed, 115,484 recompiled, 58 stubs, 7 skipped, 0 decode failures, 1,738 unhandled, 13,998 warnings.
+  - Run2b: 115,549 discovered/processed, 115,387 recompiled, 58 stubs, 104 skipped, 0 decode failures, 28 unhandled, 13,804 warnings.
+  - Run3: 115,549 discovered/processed, 115,383 recompiled, 58 stubs, 108 skipped, 0 decode failures, 0 unhandled, 13,796 warnings.
+- Verified generated output folders exist locally for filtered runs (no game-derived content committed).
+
+### Files/components affected
+- Local only: `developing_and_test_recomp/work/ghidra_export/*filtered*.toml`, `developing_and_test_recomp/work/ghidra_recomp_out_filtered*/`, `developing_and_test_recomp/work/results/*`
+- Repo docs (safe): `README.md`, `PS2_PROJECT_STATE.md`, `DEVELOPMENT_LOG.md`, `AI_HANDOFF.md`, `TECHNICAL_DECISIONS.md`
+
+### Integrated into official repository?
+Documentation/state updates only. No ISO/ELF/assets/generated C++/local logs committed.
+
+### Remaining tasks
+- Analyze remaining 13,796 control-flow warnings (`JR/JALR` unresolved/fallback promotion) and prioritize fixes/investigation.
+- Start runtime integration/build path for generated output.
+- Validate that skipped data-as-code regions do not hide required executable entrypoints during runtime bring-up.

@@ -1,4 +1,4 @@
-﻿# AI Handoff — CNK_Recomp_ps2
+# AI Handoff - CNK_Recomp_ps2
 
 This file is the practical starting point for another developer or AI agent taking over.
 
@@ -17,11 +17,16 @@ This file is the practical starting point for another developer or AI agent taki
 - Heuristic TOML generated locally; first recompilation pass completed (25,519 unhandled instructions).
 - Ghidra (r5900 / EmotionEngine Reloaded) headless export produced local function CSV/TOML.
 - Ghidra-guided recompilation pass completed locally (16,766 unhandled instructions; top offenders mostly data-as-code).
+- Filtered recompilation passes completed locally (local timestamped TXT logs kept in dev workspace):
+  - Run1 (7 skips, 2026-12-18 06:42:54 -03:00): 1,738 unhandled, 13,998 warnings, exit 0.
+  - Run2b (104 skips, 2026-12-18 07:04:53 -03:00): 28 unhandled, 13,804 warnings, exit 0.
+  - Run3 (108 skips, 2026-12-18 07:35:50 -03:00): **0 unhandled**, 13,796 warnings, 0 decode failures, 58 stubs, 115,383 recompiled, 108 skipped, exit 0.
 
 ## What is NOT done yet
-- No clean recompilation pass yet (data-as-code + remaining decoder gaps).
 - No runtime/build integration for this game.
 - No graphics/input/audio implementation.
+- Control-flow warnings remain (13,796; includes unresolved `JR/JALR` with fallback promotion) and need classification.
+- Skipped regions (108) were data-as-code/boundary-overrun candidates; confirm they do not hide required executable entrypoints during runtime bring-up.
 
 ## Where to work
 - **Do development/testing in:** the local `developing_and_test_recomp/` workspace (outside this Git repo).
@@ -46,7 +51,7 @@ This file is the practical starting point for another developer or AI agent taki
 - REA MCP (configured in OpenCode)
 
 ## Immediate next task
-Filter obvious data-as-code regions from recompilation (based on Ghidra map/inspection), rerun recompilation, then analyze the remaining real unhandled instruction classes.
+Analyze the remaining 13,796 control-flow warnings (especially unresolved `JR/JALR` / fallback promotion) and define the runtime integration/build path for the generated `SLUS_206.49` output. Keep all run/build outputs in timestamped TXT logs in the local dev workspace.
 
 ## Before making changes
 - Verify the ISO exists locally (do not touch it).

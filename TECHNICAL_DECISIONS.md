@@ -54,3 +54,16 @@ Record important technical/architectural decisions so future work does not repea
 - **Why:** Reproducible in the dev environment and uses the pinned cloned source.
 - **Tradeoffs:** First configure/build takes time due to dependency fetch/compile.
 - **Consequences:** Build outputs stay local; only project-owned docs/config may be committed.
+
+
+## 2026-12-18 - Filter data-as-code regions via TOML skip list (iterative, local)
+
+- **Problem/requirement:** Ghidra-guided recompilation still produced many unhandled instructions, mostly from data/table/string regions mislabeled as executable code.
+- **Options considered:**
+  1. Manually patch generated C++ (rejected; generated/game-derived and non-repeatable).
+  2. Improve boundaries by hand-editing exported function ranges one-by-one (slow for first pass).
+  3. Iteratively add TOML `skip` entries for confirmed data-as-code/boundary-overrun regions and rerun recompilation (selected for this phase).
+- **Decision:** Use filtered TOML variants (`filtered`, `filtered2`, `filtered3`) with explicit skip entries for suspected/confirmed non-code regions; keep local timestamped TXT logs and analysis artifacts for each run.
+- **Why:** Fastest safe way to separate data-as-code noise from real decoder/runtime issues and reach a clean recompilation pass (0 unhandled instructions in run3).
+- **Tradeoffs:** Skipping can hide real code if misclassified; skip lists are game-specific local artifacts and must not be committed as proprietary mappings without review.
+- **Consequences:** Next work must review control-flow warnings and validate skipped regions during runtime bring-up. Any permanent fix should move toward better boundary detection/config generation, not manual generated-code edits.

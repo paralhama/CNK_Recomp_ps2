@@ -1,4 +1,4 @@
-﻿# PS2 Project State — CNK_Recomp_ps2
+# PS2 Project State - CNK_Recomp_ps2
 
 This is the main source of truth for the current project state.
 Update this file after every meaningful milestone.
@@ -11,16 +11,17 @@ Update this file after every meaningful milestone.
 
 ## Recompilation progress (high-level estimate)
 
-**Overall: 18%**
+**Overall: 25%**
 
 | Stage | Progress | Status | Notes |
 |---|---:|---|---|
 | Workspace/repo setup | 100% | Done | Dev workspace separated from public repo |
 | Tooling & dependencies | 100% | Done (local) | PS2Recomp + skill cloned locally; analyzer/recompiler built locally |
 | Game identification | 100% | Done (local) | `SYSTEM.CNF` points to `SLUS_206.49` (NTSC-US). ELF entrypoint identified locally. |
-| Analyzer config (TOML) | 100% | Done (local) | Initial TOML generated; Ghidra-exported TOML/CSV also generated locally |
+| Analyzer config (TOML) | 100% | Done (local) | Heuristic TOML + Ghidra-exported TOML/CSV generated locally |
 | First recompilation pass | 100% | Done (local, with issues) | Heuristic pass: 25,519 unhandled instructions |
-| Ghidra-guided recompilation pass | 100% | Done (local, with issues) | Ghidra map pass: 16,766 unhandled instructions; top offenders look like data-as-code |
+| Ghidra-guided recompilation pass | 100% | Done (local, with issues) | Ghidra map pass: 16,766 unhandled instructions; top offenders mostly data-as-code |
+| Filtered recompilation passes | 100% | Done (local, major improvement) | Run1 (7 skips): 1,738 unhandled. Run2b (104 skips): 28 unhandled. Run3 (108 skips): **0 unhandled**, 13,796 warnings, 0 decode failures, exit 0 (2026-12-18 07:35:50 -0300) |
 | Runtime boots | 0% | Pending |  |
 | Graphics / Input / Audio | 0% | Pending |  |
 | Playable | 0% | Pending |  |
@@ -28,7 +29,7 @@ Update this file after every meaningful milestone.
 > Percentages are estimates for communication only. They are not proof of playability.
 
 ## Current development stage
-**Stage:** Ghidra-guided recompilation pass completed locally. Output improved versus heuristic boundaries, but unhandled instructions remain. Investigation shows most top offenders are likely data regions interpreted as code; remaining smaller set needs decoder/config review.
+**Stage:** Filtered Ghidra-guided recompilation passes completed locally. Run3 (108 data-as-code/boundary-overrun skips) produced output with **0 unhandled instructions**, 0 decode failures, 58 stubs, 115,383 recompiled functions, and 13,796 warnings (exit 0). The remaining recompilation-side issue is no longer missing instruction decoding; the next blockers are control-flow warnings (`JR/JALR` unresolved/fallback promotion) and actual runtime integration/build/testing.
 
 ## Architecture (planned / current)
 - **PS2Recomp analyzer (`ps2xAnalyzer`)**: scans the game ELF and produces a TOML config (functions/stubs/skips/patches).
@@ -44,13 +45,13 @@ Update this file after every meaningful milestone.
 - Tools detected locally: Git, GitHub CLI (`gh`), Python, Ghidra (+ EmotionEngine Reloaded extension), JDK 21, PCSX2, PCSX2-MCP, REA MCP.
 
 ## Repository structure
-- `src/` — project-owned source code
-- `docs/` — documentation
-- `config/` — config templates (no personal paths)
-- `scripts/` — automation scripts
-- `tests/` — tests
-- `PUT_YOUR_ISO_HERE/` — user-supplied ISO location (ignored content)
-- `external/` — local clones (ignored)
+- `src/` - project-owned source code
+- `docs/` - documentation
+- `config/` - config templates (no personal paths)
+- `scripts/` - automation scripts
+- `tests/` - tests
+- `PUT_YOUR_ISO_HERE/` - user-supplied ISO location (ignored content)
+- `external/` - local clones (ignored)
 
 ## What has been implemented
 - Workspace separation (dev vs repo).
@@ -59,9 +60,10 @@ Update this file after every meaningful milestone.
 - Local clone of PS2Recomp and the PS2 recomp agent skill.
 - Local build of PS2Recomp analyzer and recompiler tools.
 - Initial analyzer TOML generated locally for `SLUS_206.49`.
-- First heuristic recompilation pass executed locally (output generated).
+- Heuristic recompilation pass executed locally (output generated).
 - Ghidra headless analysis + function export (TOML/CSV) executed locally.
-- Second recompilation pass executed using Ghidra-exported map (output generated).
+- Ghidra-guided recompilation pass executed locally (output generated).
+- Filtered recompilation passes (run1/run2b/run3) with data-as-code skip lists and local timestamped TXT result logs.
 
 ## What has been successfully tested
 - Development ISO exists and is readable (local only).
@@ -71,6 +73,7 @@ Update this file after every meaningful milestone.
 - `ps2_recomp` executed with the heuristic TOML and produced local C++ output.
 - Ghidra (r5900/EmotionEngine Reloaded) headless export script produced function CSV/TOML locally.
 - `ps2_recomp` executed with the Ghidra-exported TOML and produced local C++ output.
+- Filtered recompilation run3 completed successfully (local): 115,549 discovered; 115,383 recompiled; 58 stubs; 108 skipped; 0 decode failures; 0 unhandled instructions; 13,796 warnings; exit 0 (2026-12-18 07:35:50 -0300).
 
 ## What is currently working
 - Repository structure and documentation baseline.
@@ -78,29 +81,31 @@ Update this file after every meaningful milestone.
 - Local analyzer/recompiler build.
 - Local TOML generation for the game ELF.
 - Local recompilation passes (produce output).
+- Local timestamped TXT result/log capture for recomp passes.
 
 ## What is partially implemented / pending
-- Cleanup of data-as-code regions / function-boundary refinement (pending).
-- Decoder/config handling for remaining real unhandled instructions (pending).
+- Review of 13,796 control-flow warnings (`JR/JALR` unresolved / fallback promotion) and their runtime impact (pending).
+- Validation that skipped data-as-code regions do not hide required executable entrypoints (pending, but unhandled count dropped to 0).
 - Runtime integration/build for this game (not started).
 - Graphics/input/audio/save support (not started).
 
 ## Known issues / limitations
 - Heuristic pass: 17,096 functions discovered; 25,519 unhandled instructions.
-- Ghidra-guided pass: 115,549 functions discovered (incl. labels); 115,491 recompiled; 58 stubs; 16,766 unhandled instructions; 14,012 warnings.
-- Top 10 unhandled-instruction functions in Ghidra pass account for 15,484/16,766 errors; sampled top entries look like data/table bytes, not code.
+- Ghidra-guided pass: 115,549 discovered/processed; 115,491 recompiled; 58 stubs; 16,766 unhandled instructions; 14,012 warnings.
+- Filtered run3 (108 skips): 115,549 discovered/processed; 115,383 recompiled; 58 stubs; 108 skipped; 0 decode failures; 0 unhandled instructions; 13,796 warnings.
+- "0 unhandled instructions" means the recompiler decoded/recompiled the selected instruction stream without unhandled-instruction errors; it does **not** mean the game boots/runs.
 - No buildable game port yet.
-- Generated TOML/CSV/C++ outputs are game-derived and remain local.
+- Generated TOML/CSV/C++ outputs and local run logs are game-derived/local and remain outside Git.
 
 ## Next tasks (priority)
-1. Exclude/skip obvious data regions misinterpreted as code (using Ghidra map/inspection) and rerun recompilation.
-2. Inspect remaining real unhandled instructions (MMI/COP0/FPU/SPECIAL/opcode cases) and determine decoder/config gaps.
-3. Identify missing stubs/syscalls/runtime gaps from build/run attempts.
+1. Analyze control-flow warnings (unresolved `JR/JALR`, fallback promotion) and classify which need runtime/support fixes vs. acceptable fallback.
+2. Define/confirm the runtime integration path for generated output (PS2X runtime build/link flow for `SLUS_206.49`).
+3. Identify missing stubs/syscalls/runtime gaps from the first build/run attempts.
 4. Implement project-owned runtime fixes in `src/` (only validated, non-proprietary code).
 5. Document each milestone in `DEVELOPMENT_LOG.md` and update this state file.
 
 ## Build & test instructions (current)
-No game build yet. Current validated checks: local environment checks, ISO/ELF identification, analyzer build, TOML generation, heuristic recompilation pass, Ghidra export, Ghidra-guided recompilation pass.
+No game build yet. Current validated checks: local environment checks, ISO/ELF identification, analyzer build, TOML generation, heuristic recompilation pass, Ghidra export, Ghidra-guided recompilation pass, filtered recompilation passes (run1/run2b/run3) with local timestamped TXT logs.
 
 ## Important warnings (never do)
 - Never commit ISOs, ELFs, extracted assets, or generated game-specific C++.

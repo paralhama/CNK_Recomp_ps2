@@ -1,4 +1,4 @@
-﻿# CNK_Recomp_ps2
+# CNK_Recomp_ps2
 
 Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompilation workflow (PS2Recomp).
 
@@ -8,7 +8,7 @@ Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompi
 
 ## Recompilation progress
 
-**Overall progress: 18%** (Ghidra-guided analysis + recompilation passes completed locally)
+**Overall progress: 25%** (Ghidra-guided recompilation + data-as-code filtering passes completed locally)
 
 | Stage | Status | Notes |
 |---|---:|---|
@@ -18,12 +18,13 @@ Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompi
 | Analyzer config (TOML) | 100% | Heuristic TOML + Ghidra-exported TOML/CSV generated locally (not committed) |
 | First recompilation pass | 100% (local) | Heuristic pass produced output; 25,519 unhandled instructions |
 | Ghidra-guided recompilation pass | 100% (local) | Ghidra map pass produced output; 16,766 unhandled instructions (top offenders mostly data-as-code) |
+| Filtered recompilation passes (data-as-code skip) | 100% (local) | Run1 (7 skips): 1,738 unhandled. Run2b (104 skips): 28 unhandled. Run3 (108 skips): **0 unhandled**, 13,796 warnings, 0 decode failures (exit 0). |
 | Runtime boots | 0% | Not started |
 | Graphics (GS) | 0% | Not started |
 | Input / Audio / Saves | 0% | Not started |
 | Playable | 0% | Not started |
 
-*This percentage is a high-level estimate and will be updated as validated milestones are reached.*
+*This percentage is a high-level estimate and will be updated as validated milestones are reached. "0 unhandled" in a recomp pass does not mean the game runs; runtime integration and warning/control-flow review are still required.*
 
 ## What this project is (simple explanation)
 
@@ -40,17 +41,17 @@ This project is built as a clean-room reimplementation of the infrastructure: or
 
 ## Repository structure
 
-- `src/` — project-owned source code (runtime/patches/integration).
-- `docs/` — project documentation.
-- `config/` — configuration templates (`local.example.toml`).
-- `scripts/` — automation scripts.
-- `tests/` — tests.
-- `external/` — local dependencies cloned by the developer/user (not versioned in this repo).
-- `PUT_YOUR_ISO_HERE/` — place your own ISO here (ignored by Git).
-- `PS2_PROJECT_STATE.md` — main project state / source of truth.
-- `DEVELOPMENT_LOG.md` — chronological development milestones.
-- `TECHNICAL_DECISIONS.md` — important technical/architecture decisions.
-- `AI_HANDOFF.md` — handoff guide for another developer or AI agent.
+- `src/` - project-owned source code (runtime/patches/integration).
+- `docs/` - project documentation.
+- `config/` - configuration templates (`local.example.toml`).
+- `scripts/` - automation scripts.
+- `tests/` - tests.
+- `external/` - local dependencies cloned by the developer/user (not versioned in this repo).
+- `PUT_YOUR_ISO_HERE/` - place your own ISO here (ignored by Git).
+- `PS2_PROJECT_STATE.md` - main project state / source of truth.
+- `DEVELOPMENT_LOG.md` - chronological development milestones.
+- `TECHNICAL_DECISIONS.md` - important technical/architecture decisions.
+- `AI_HANDOFF.md` - handoff guide for another developer or AI agent.
 
 ## Quick setup (for users cloning this repo)
 
@@ -72,7 +73,7 @@ The development ISO path is configured locally and is not required for other use
 
 ## Status
 
-Ghidra-guided recompilation pass completed locally (output generated). The main remaining blocker is separating data mislabeled as code and handling the remaining real unhandled instructions.
+Filtered Ghidra-guided recompilation passes completed locally. Run3 (108 data-as-code skips) produced recompilation output with **0 unhandled instructions**, 0 decode failures, and 13,796 warnings (exit 0). Next blockers are control-flow/runtime warning review and actual runtime integration/build.
 
 ## License
 
