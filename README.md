@@ -8,15 +8,16 @@ Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompi
 
 ## Recompilation progress
 
-**Overall progress: 15%** (initial analysis + first recompilation pass completed locally)
+**Overall progress: 18%** (Ghidra-guided analysis + recompilation passes completed locally)
 
 | Stage | Status | Notes |
 |---|---:|---|
 | Workspace & repository setup | 100% | Dev/repo separation, GitHub repo, safe .gitignore |
 | Tooling/dependencies located | 100% | PS2Recomp/skill cloned locally; Ghidra/PCSX2/REA detected; analyzer/recompiler built locally |
 | Game identification (ISO/ELF) | 100% | `SYSTEM.CNF` -> `SLUS_206.49` (NTSC-US), entrypoint identified locally |
-| Analyzer config (TOML) | 100% | Initial TOML generated locally in dev workspace (not committed) |
-| First recompilation pass | 100% (local) | Output generated locally; 25,519 unhandled instructions reported (needs investigation) |
+| Analyzer config (TOML) | 100% | Heuristic TOML + Ghidra-exported TOML/CSV generated locally (not committed) |
+| First recompilation pass | 100% (local) | Heuristic pass produced output; 25,519 unhandled instructions |
+| Ghidra-guided recompilation pass | 100% (local) | Ghidra map pass produced output; 16,766 unhandled instructions (top offenders mostly data-as-code) |
 | Runtime boots | 0% | Not started |
 | Graphics (GS) | 0% | Not started |
 | Input / Audio / Saves | 0% | Not started |
@@ -71,10 +72,9 @@ The development ISO path is configured locally and is not required for other use
 
 ## Status
 
-First recompilation pass completed locally (output generated, but with many unhandled instructions to investigate). Next step: analyze unhandled-instruction causes and improve the config/pipeline.
+Ghidra-guided recompilation pass completed locally (output generated). The main remaining blocker is separating data mislabeled as code and handling the remaining real unhandled instructions.
 
 ## License
 
 Project-owned code in this repository is licensed under the MIT License (see `LICENSE`).  
 Dependencies cloned into `external/` keep their own upstream licenses.
-

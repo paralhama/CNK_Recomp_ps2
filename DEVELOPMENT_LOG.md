@@ -136,3 +136,41 @@ No game-derived artifacts committed. Documentation/state updated in repo.
 ### Remaining tasks
 - Investigate top functions causing unhandled instructions (possible bad boundaries/data-as-code/decoder gaps).
 - Refine config and rerun recompilation.
+## 2026-12-18 — Ghidra-guided function export and recompilation pass (local)
+
+### What was being developed
+Improved function mapping using Ghidra (EmotionEngine Reloaded) and reran recompilation.
+
+### What was changed/created
+- Ran Ghidra headless analysis for `SLUS_206.49` using `r5900:LE:32:default`.
+- Patched the PS2Recomp export script for headless args and exported:
+  - `developing_and_test_recomp/work/ghidra_export/SLUS_206.49.functions.csv`
+  - `developing_and_test_recomp/work/ghidra_export/SLUS_206.49.ghidra.toml`
+- Recompiled using the Ghidra-exported TOML to `developing_and_test_recomp/work/ghidra_recomp_out/`.
+
+### Why
+To reduce bad function boundaries from heuristic analysis and isolate real recompilation issues.
+
+### Problems encountered
+- Ghidra headless initially failed due wrong processor ID and script class/name mismatch; fixed.
+- Recompilation still reports unhandled instructions (16,766).
+
+### How resolved
+- Used correct r5900 language and a headless-compatible script variant.
+- Compared logs and inspected top offending addresses in the ELF.
+
+### Tests / verification performed
+- Ghidra export succeeded (19,131 functions + 96,418 executable labels).
+- Ghidra-guided recompilation completed (exit code 0) and generated output.
+- Report summary: 115,549 discovered/processed, 115,491 recompiled, 58 stubs, 16,766 unhandled, 14,012 warnings.
+- Top 10 unhandled functions account for 15,484/16,766; sampled bytes indicate data/table regions interpreted as code.
+
+### Files/components affected
+- Local only: `developing_and_test_recomp/work/ghidra_project/*`, `ghidra_export/*`, `ghidra_recomp_out/*`, logs
+
+### Integrated into official repository?
+No game-derived artifacts. Documentation updates only.
+
+### Remaining tasks
+- Exclude/skip data-as-code regions and rerun recompilation.
+- Investigate remaining real unhandled instruction classes.
