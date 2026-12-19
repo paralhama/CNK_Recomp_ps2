@@ -1,0 +1,24 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Crash Nitro Kart",
+  "wikidata": "Q2291321",
+  "system": "PS2",
+  "type": "recomp",
+  "project": "CNK_Recomp_ps2",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "toolchain": "PS2Recomp",
+  "approach": "Static recompilation workflow (PS2Recomp), targeting a native PC port with focus on performance, mods, and new features.",
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-20649"
+  },
+  "maintainers": [
+    { "name": "paralhama", "link": "https://github.com/paralhama" }
+  ],
+  "links": [
+    { "label": "Repository", "url": "https://github.com/paralhama/CNK_Recomp_ps2" },
+    { "label": "Playable vanilla port (v1.6)", "url": "https://github.com/paralhama/crash-nitro-kart-pc" }
+  ],
+  "notes": "New/early project. Recompilation passes completed locally (0 unhandled instructions in the latest pass), but runtime/graphics/input are not working yet. A playable vanilla version is available at crash-nitro-kart-pc; this repo focuses on performance, mods, and new features. No game files included."
+}
