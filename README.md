@@ -6,6 +6,11 @@ Native PC port project for *Crash Nitro Kart* (PS2), built with a static recompi
 > It contains no ISO, ELF, extracted assets, textures, audio, videos, or any proprietary Crash Nitro Kart content.
 > You must use your own legally obtained copy of the game.
 
+> [!NOTE]
+> **This project is new.** A playable vanilla version of the game is already available at [crash-nitro-kart-pc](https://github.com/paralhama/crash-nitro-kart-pc).
+> <br>It preserves the original game experience, with support for higher resolutions and widescreen.
+> <br>This repository is being developed separately, focusing on mods, performance optimizations and other new features.
+
 ## Recompilation progress
 
 **Overall progress: 25%** (Ghidra-guided recompilation + data-as-code filtering passes completed locally)
